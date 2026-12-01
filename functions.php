@@ -7,7 +7,7 @@
  */
 
 // define a constant for the child theme version
-define( 'CHILD_THEME_VERSION', '1.2' );
+define( 'CHILD_THEME_VERSION', '1.3' );
 
 /*
 * Add custom css
@@ -42,7 +42,7 @@ add_theme_support("editor-styles");
 
 add_filter( 'body_class', function( $classes ) {
 
-    if ( is_home() || is_category() || is_archive() || is_singular( 'post' ) || is_singular( 'properties' ) || is_singular( 'floorplans' ) ) {
+    if ( is_home() || is_404() || is_category() || is_archive() || is_singular( 'post' ) || is_singular( 'properties' ) || is_singular( 'floorplans' ) ) {
         $classes[] = 'full-width-content';
     }
 
@@ -96,7 +96,7 @@ function register_shortcodes()
 add_action("init", "register_shortcodes");
 
 
-require 'vendor/plugin-update-checker/plugin-update-checker.php';
+require_once get_stylesheet_directory() . '/vendor/plugin-update-checker/plugin-update-checker.php';
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 $myUpdateChecker = PucFactory::buildUpdateChecker(
