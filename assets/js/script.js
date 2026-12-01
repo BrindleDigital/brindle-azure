@@ -101,6 +101,30 @@ jQuery(document).ready(function(){
 
 
 jQuery(document).ready(function(){
+    jQuery('.community-slider').slick({
+     	slidesToShow: 3,
+        slidesToScroll: 1,
+        centerMode: false,
+        centerPadding: '0px',
+        speed: 1000,           
+        autoplay: false,
+        autoplaySpeed: 4000,    
+        arrows: true,
+        dots: false,
+        pauseOnHover: true,
+		responsive: [
+            {
+                breakpoint: 768,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1
+                }
+            }
+        ]
+    });
+});
+
+jQuery(document).ready(function(){
 
     function initMobileSlider() {
         if (window.innerWidth <= 768) {
@@ -217,4 +241,29 @@ jQuery(document).ready(function () {
     event.stopPropagation(); // Prevent the click event from propagating to the modal
     jQuery(this).closest(".modal").fadeOut(300); // Close the modal
   });
+});
+
+
+//---------------Menu Toggle---------------------//
+//   Fix:
+jQuery(window).on('load', function() {
+     var screenW = jQuery(window).width(); 
+    if(screenW < 800) { 
+        if (jQuery('.top-navigation .sub-menu').length) {
+            jQuery('ul.sub-menu').each(function(){
+            jQuery(this).siblings('a').clone().prependTo(this).wrap('<li />');
+            jQuery(this).siblings('a').removeAttr("href");
+        });
+            jQuery('.top-navigation ul li a').on('click', function () { 
+                jQuery(this).parent().children('.sub-menu').slideToggle('100');
+				if(jQuery(this).hasClass('active')){
+					jQuery(this).removeClass('active');
+				}else{
+				jQuery(this).addClass('active');
+				}
+                return true;
+            });
+
+        }; 
+         }
 });
